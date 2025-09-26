@@ -1,12 +1,5 @@
 import React, { useState } from 'react';
 import { ExternalLink, Github, Code, Smartphone, Globe, Database, Brain } from 'lucide-react';
-import AstroedgeImage from '../assets/astroedgeAI.png';
-import spamemailImage from '../assets/spamemail.png';
-import textsummarizeImage from '../assets/textsummarize.png';
-import facesystemImage from '../assets/facesystem.png';
-import handgestureImage from '../assets/handgesture.png';
-import fakewifiImage from '../assets/fakewifi.png';
-
 
 const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -23,67 +16,72 @@ const Projects = () => {
       id: 1,
       title: 'Astro Edge AI',
       description: 'AstroEdge AI is designed as a mission control console to assist astronauts with navigation, repairs, stress management, and real-time decision support.',
-      image: AstroedgeImage,
+      image: '/images/astroedgeAI.png',
       category: 'ml',
-      tech: ['Python 3.10+','Tkinter (GUI)','llama-cpp-python (LLM inference)','SpeechRecognition (Voice input)','pyttsx3 (Voice output)','psutil (System stats)','Vosk (Hotword detection)'],
+      tech: ['Python 3.10+', 'Tkinter (GUI)', 'llama-cpp-python', 'SpeechRecognition', 'pyttsx3', 'psutil', 'Vosk'],
       github: 'https://github.com/asilzain02/Astro-Edge-AI',
+      demo: '',
       featured: true,
     },
     {
       id: 2,
       title: 'Spam Email Detection',
-      description: 'A Flask web application for detecting spam emails using Natural Language Processing (NLP) and Machine Learning (Naive Bayes). This project allows users to input an email, and the trained model predicts whether it’s Spam or Not Spam.',
-      image: spamemailImage,
+      description: 'Detect spam emails using NLP and ML. Input an email and get a prediction of Spam/Not Spam.',
+      image: '/images/spamemail.png',
       category: 'web',
-      tech: ['Python 3.9+','Flask (web framework)','Scikit-learn (ML model & vectorization)','NLTK (stopwords processing)','Pandas (data handling)','Pickle (model persistence)'],
+      tech: ['Python', 'Flask', 'Scikit-learn', 'NLTK', 'Pandas', 'Pickle'],
       github: 'https://github.com/asilzain02/Spam-Email-Detection-Flask-Machine-Learning-',
+      demo: '',
       featured: false,
     },
     {
       id: 3,
       title: 'Text Summarization',
-      description: 'It takes user-provided text, generates a summary by ranking important sentences based on word frequencies, and evaluates the quality of the generated summary using ROUGE metrics against a reference summary.',
-      image: textsummarizeImage,
+      description: 'Generates a summary of input text using sentence ranking and ROUGE metrics for evaluation.',
+      image: '/images/textsummarize.png',
       category: 'web',
       tech: ['Python', 'Flask', 'NLP'],
       github: 'https://github.com/asilzain02/Text-Summarization-using-SpaCy-ROUGE-Score',
+      demo: '',
       featured: false,
     },
     {
       id: 4,
       title: 'Face Recognition System',
-      description: 'This project implements a face recognition system using the face_recognition library (built on dlib) and OpenCV. The system loads known faces from a dataset folder, detects and recognizes faces in target images, and labels them with names or "Unknown".',
-      image: facesystemImage,
+      description: 'Detects and recognizes faces using face_recognition and OpenCV. Labels faces from dataset images.',
+      image: '/images/facesystem.png',
       category: 'ml',
-      tech: ['Python','OpenCV','NumPy','HOG + CNN'],
+      tech: ['Python', 'OpenCV', 'NumPy', 'HOG + CNN'],
       github: 'https://github.com/asilzain02/Face-Recognition-System-using-OpenCV',
+      demo: '',
       featured: true,
     },
     {
       id: 5,
       title: 'Hand Gesture Recognition System',
-      description: 'This is a sample program that recognizes hand signs and finger gestures with a simple MLP using the detected key points.',
-      image: handgestureImage,
+      description: 'Recognizes hand signs and gestures using a simple MLP on detected keypoints.',
+      image: '/images/handgesture.png',
       category: 'ml',
-      tech: ['Python', 'mediapipe', 'OpenCV', 'Tensorflow','scikit-learn'],
+      tech: ['Python', 'Mediapipe', 'OpenCV', 'Tensorflow', 'scikit-learn'],
       github: 'https://github.com/asilzain02/Hand-Gesture-Recognition-System',
+      demo: '',
       featured: false,
-      // image: '/images/handgesture.png?auto=compress&cs=tinysrgb&w=600',
     },
     {
       id: 6,
       title: 'AI Based WiFi Naming Trap Detector',
-      description: 'This project implements a Wi-Fi SSID classification system using a pre-trained Machine Learning model and Flask web interface. It scans available Wi-Fi networks (or allows manual SSID entry), runs them through a trained classifier, and predicts whether each SSID is Fake or Legit.',
-      image: fakewifiImage,
+      description: 'Classifies Wi-Fi SSIDs as Fake or Legit using a pre-trained ML model and Flask interface.',
+      image: '/images/fakewifi.png',
       category: 'web',
       tech: ['Python', 'Flask', 'scikit-learn', 'pandas', 'joblib'],
       github: 'https://github.com/asilzain02/AI-Based-WiFi-Naming-Trap-Detector',
+      demo: '',
       featured: true,
     },
   ];
 
-  const filteredProjects = selectedCategory === 'all' 
-    ? projects 
+  const filteredProjects = selectedCategory === 'all'
+    ? projects
     : projects.filter(project => project.category === selectedCategory);
 
   const getCategoryIcon = (category: string) => {
@@ -132,7 +130,7 @@ const Projects = () => {
 
           {/* Projects Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map(project => (
               <div
                 key={project.id}
                 className={`group bg-gray-900/50 backdrop-blur-sm border rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300 ${
@@ -160,10 +158,14 @@ const Projects = () => {
                     >
                       <Github size={18} />
                     </a>
-                    <a
-                     // place that last line for external link
-                     ></a>
-                   
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        className="bg-blue-500/80 backdrop-blur-sm text-white p-2 rounded-full hover:bg-blue-600 transition-colors duration-300"
+                      >
+                        <ExternalLink size={18} />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -171,11 +173,9 @@ const Projects = () => {
                   <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-blue-400 transition-colors duration-300">
                     {project.title}
                   </h3>
-                  <p className="text-gray-400 mb-4 leading-relaxed">
-                    {project.description}
-                  </p>
+                  <p className="text-gray-400 mb-4 leading-relaxed">{project.description}</p>
                   <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
+                    {project.tech.map(tech => (
                       <span
                         key={tech}
                         className="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-600 hover:border-blue-500 hover:text-blue-400 transition-all duration-300"
@@ -203,12 +203,5 @@ const Projects = () => {
     </section>
   );
 };
-
-<a
-// href={project.demo}
-// className="bg-blue-500/80 backdrop-blur-sm text-white p-2 rounded-full hover:bg-blue-600 transition-colors duration-300"
->
-<ExternalLink size={18} />
-</a>
 
 export default Projects;
