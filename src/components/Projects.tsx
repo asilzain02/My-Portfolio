@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
 import { ExternalLink, Github, Code, Smartphone, Globe, Database, Brain } from 'lucide-react';
+import AstroedgeImage from '../assets/astroedgeAI.png';
+import spamemailImage from '../assets/spamemail.png';
+import textsummarizeImage from '../assets/textsummarize.png';
+import facesystemImage from '../assets/facesystem.png';
+import handgestureImage from '../assets/handgesture.png';
+import fakewifiImage from '../assets/fakewifi.png';
 
 
 const Projects = () => {
@@ -17,7 +23,7 @@ const Projects = () => {
       id: 1,
       title: 'Astro Edge AI',
       description: 'AstroEdge AI is designed as a mission control console to assist astronauts with navigation, repairs, stress management, and real-time decision support.',
-      image: '/images/astroedgeAI.png?auto=compress&cs=tinysrgb&w=600',
+      image: AstroedgeImage,
       category: 'ml',
       tech: ['Python 3.10+','Tkinter (GUI)','llama-cpp-python (LLM inference)','SpeechRecognition (Voice input)','pyttsx3 (Voice output)','psutil (System stats)','Vosk (Hotword detection)'],
       github: 'https://github.com/asilzain02/Astro-Edge-AI',
@@ -27,7 +33,7 @@ const Projects = () => {
       id: 2,
       title: 'Spam Email Detection',
       description: 'A Flask web application for detecting spam emails using Natural Language Processing (NLP) and Machine Learning (Naive Bayes). This project allows users to input an email, and the trained model predicts whether it’s Spam or Not Spam.',
-      image: '/images/spamemail.png?auto=compress&cs=tinysrgb&w=600',
+      image: spamemailImage,
       category: 'web',
       tech: ['Python 3.9+','Flask (web framework)','Scikit-learn (ML model & vectorization)','NLTK (stopwords processing)','Pandas (data handling)','Pickle (model persistence)'],
       github: 'https://github.com/asilzain02/Spam-Email-Detection-Flask-Machine-Learning-',
@@ -37,7 +43,7 @@ const Projects = () => {
       id: 3,
       title: 'Text Summarization',
       description: 'It takes user-provided text, generates a summary by ranking important sentences based on word frequencies, and evaluates the quality of the generated summary using ROUGE metrics against a reference summary.',
-      image: '/images/textsummarize.png?auto=compress&cs=tinysrgb&w=600',
+      image: textsummarizeImage,
       category: 'web',
       tech: ['Python', 'Flask', 'NLP'],
       github: 'https://github.com/asilzain02/Text-Summarization-using-SpaCy-ROUGE-Score',
@@ -47,7 +53,7 @@ const Projects = () => {
       id: 4,
       title: 'Face Recognition System',
       description: 'This project implements a face recognition system using the face_recognition library (built on dlib) and OpenCV. The system loads known faces from a dataset folder, detects and recognizes faces in target images, and labels them with names or "Unknown".',
-      image: '/images/facesystem.png?auto=compress&cs=tinysrgb&w=600',
+      image: facesystemImage,
       category: 'ml',
       tech: ['Python','OpenCV','NumPy','HOG + CNN'],
       github: 'https://github.com/asilzain02/Face-Recognition-System-using-OpenCV',
@@ -57,17 +63,18 @@ const Projects = () => {
       id: 5,
       title: 'Hand Gesture Recognition System',
       description: 'This is a sample program that recognizes hand signs and finger gestures with a simple MLP using the detected key points.',
-      image: '/images/handgesture.png?auto=compress&cs=tinysrgb&w=600',
+      image: handgestureImage,
       category: 'ml',
       tech: ['Python', 'mediapipe', 'OpenCV', 'Tensorflow','scikit-learn'],
       github: 'https://github.com/asilzain02/Hand-Gesture-Recognition-System',
       featured: false,
+      // image: '/images/handgesture.png?auto=compress&cs=tinysrgb&w=600',
     },
     {
       id: 6,
       title: 'AI Based WiFi Naming Trap Detector',
       description: 'This project implements a Wi-Fi SSID classification system using a pre-trained Machine Learning model and Flask web interface. It scans available Wi-Fi networks (or allows manual SSID entry), runs them through a trained classifier, and predicts whether each SSID is Fake or Legit.',
-      image: '/images/fakewifi.png?auto=compress&cs=tinysrgb&w=600',
+      image: fakewifiImage,
       category: 'web',
       tech: ['Python', 'Flask', 'scikit-learn', 'pandas', 'joblib'],
       github: 'https://github.com/asilzain02/AI-Based-WiFi-Naming-Trap-Detector',
