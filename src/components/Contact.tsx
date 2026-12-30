@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, Coffee } from 'lucide-react';
-// @ts-ignore
-import { db, collection, addDoc, serverTimestamp } from '../firebase';
+
+import { db } from '../firebase';
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -32,8 +33,8 @@ const Contact = () => {
 
       setTimeout(() => setSubmitted(false), 3000);
     } catch (error) {
-      console.error('Error adding message: ', error);
-      alert('Something went wrong! Please try again.');
+      console.error("🔥 Firestore error:", error.code, error.message);
+      alert(`Error: ${error.message}`);
     } finally {
       setIsSubmitting(false);
     }

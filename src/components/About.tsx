@@ -4,24 +4,24 @@ import { Code2, Rocket, Users, Award } from 'lucide-react';
 const About = () => {
   const highlights = [
     {
-      icon: Code2,
-      title: 'Clean Code',
-      description: 'Writing maintainable, scalable, and efficient code that stands the test of time.',
-    },
-    {
-      icon: Rocket,
-      title: 'Innovation',
-      description: 'Constantly exploring new technologies and approaches to solve complex problems.',
+      icon: Award,
+      title: 'FamCare Patent Filing (2025)',
+      description: 'Patent filing submitted in 2025 for the FamCare family wellness and sentiment-analysis platform (filing status; not granted).',
     },
     {
       icon: Users,
-      title: 'Collaboration',
-      description: 'Working effectively with cross-functional teams to deliver exceptional products.',
+      title: 'Smart India Hackathon',
+      description: 'Participation and collaborative engineering contribution in Smart India Hackathon (specific ranking pending documentation).',
     },
     {
-      icon: Award,
-      title: 'Excellence',
-      description: 'Committed to delivering high-quality solutions that exceed expectations.',
+      icon: Rocket,
+      title: "Engineers' Day Recognition",
+      description: "Recognized for technical project work during Engineers' Day celebrations.",
+    },
+    {
+      icon: Code2,
+      title: 'Programming in C Certification',
+      description: 'Verified foundational certification in Programming in C, supporting systems and software engineering fundamentals.',
     },
   ];
 
@@ -39,19 +39,17 @@ const About = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
             <div className="space-y-6">
               <p className="text-lg text-gray-300 leading-relaxed">
-              I am a passionate and detail-oriented Software Engineer with a strong foundation in programming,
-              problem-solving, and software development principles. As a fresher, I bring enthusiasm to learn,
-              adaptability to new technologies, and the ability to work collaboratively in dynamic environments.
+                I’m a Software Engineer passionate about building intelligent applications, scalable software platforms,
+                and technology-driven products.
               </p>
               <p className="text-lg text-gray-300 leading-relaxed">
-              I have hands-on experience in building academic and personal projects using languages such as Java,
-              Python, C/C++, and JavaScript, along with exposure to web development, databases, and version control systems like Git.
-              I enjoy tackling complex challenges, writing clean and efficient code, and continuously improving my technical
-              and soft skills. With a keen interest in software design patterns, full-stack development, and emerging technologies like AI and IoT,
+                My work spans SaaS development, backend engineering, artificial intelligence, and interactive applications.
+                I enjoy taking ideas from concept to implementation, designing systems, solving engineering challenges,
+                and building products that address real-world problems.
               </p>
               <p className="text-lg text-gray-300 leading-relaxed">
-              I am eager to contribute to real-world projects while growing into a versatile engineer. My goal is to leverage my skills
-              and dedication to deliver high-quality solutions and make a meaningful impact in the software industry.
+                Alongside hands-on engineering, I hold product and technical leadership roles as Founder of System Design
+                Play and Co-Founder &amp; Technical Lead of Zungal.
               </p>
             </div>
 
@@ -60,25 +58,25 @@ const About = () => {
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
                     <span className="text-gray-400">Name:</span>
-                    <span className="text-white font-semibold">Asil Zain</span>
+                    <span className="text-white font-semibold">Asil Zain T A</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-gray-400">Location:</span>
                     <span className="text-white font-semibold">VIT Vellore</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Experience:</span>
-                    <span className="text-white font-semibold">Fresher</span>
+                    <span className="text-gray-400">Roles:</span>
+                    <span className="text-white font-semibold text-right">Founder (System Design Play) · Co-Founder &amp; Tech Lead (Zungal)</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-gray-400">Email:</span>
                     <span className="text-blue-400 font-semibold">asilzain02@gmail.com</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Status:</span>
+                    <span className="text-gray-400">Focus:</span>
                     <span className="text-green-400 font-semibold flex items-center">
                       <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
-                      Available for work
+                      Software Engineering &amp; Product Building
                     </span>
                   </div>
                 </div>
@@ -86,6 +84,9 @@ const About = () => {
             </div>
           </div>
 
+          <div className="text-center mb-8">
+            <h3 className="text-2xl md:text-3xl font-bold text-white">Achievements &amp; Recognition</h3>
+          </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {highlights.map(({ icon: Icon, title, description }, index) => (
               <div

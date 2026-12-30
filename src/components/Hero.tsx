@@ -50,30 +50,37 @@ const Hero = () => {
           <div className="mb-8">
             <div className="w-48 h-48 mx-auto mb-8 rounded-full bg-gradient-to-r from-blue-400 via-purple-500 to-green-400 p-1">
               <div className="w-full h-full rounded-full bg-gray-800 flex items-center justify-center">
-                <div className="w-32 h-32 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center text-4xl font-bold text-white">
-                  AZ
-                </div>
+              <div className="w-32 h-32 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center text-4xl font-bold text-white">
+                AZ
+              </div>
               </div>
             </div>
           </div>
 
           <h1 className="text-6xl md:text-8xl font-bold mb-6">
-            <span className="text-white">Hi, I'm </span>
+            <span className="text-white">ASIL ZAIN </span>
             <span className="bg-gradient-to-r from-blue-400 via-purple-500 to-green-400 bg-clip-text text-transparent">
-              Asil Zain
+              T A
             </span>
           </h1>
 
-          <div className="text-3xl md:text-4xl mb-8 font-light">
-            <span className="text-gray-300">I'm a </span>
+          <div className="text-3xl md:text-4xl mb-4 font-light">
             <span className="text-blue-400 font-mono">
               {text}
               <span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100`}>|</span>
             </span>
           </div>
 
+          <p className="text-lg text-blue-300 mb-4 max-w-3xl mx-auto">
+            Product Builder | Backend Engineering | AI Systems | Full-Stack Development
+          </p>
+
+          <p className="text-2xl text-white font-semibold mb-4 max-w-3xl mx-auto">
+            Building products. Engineering possibilities.
+          </p>
+
           <p className="text-xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
-          Open to opportunities in Software Development, Web, and AI-driven projects.
+            I’m a Software Engineer passionate about building intelligent applications, scalable software platforms, and technology-driven products.
           </p>
 
           <div className="flex flex-wrap justify-center gap-6 mb-12">
@@ -85,7 +92,7 @@ const Hero = () => {
               <span>Get In Touch</span>
             </a>
             <a
-              href="/MyCV.pdf"
+              href={`${import.meta.env.BASE_URL}AsilZain_CV.pdf`}
               download="AsilZain_CV.pdf"
               //className="border border-gray-600 text-gray-300 px-8 py-4 rounded-full font-semibold hover:bg-gray-800 hover:border-gray-500 transform hover:scale-105 transition-all duration-300 flex items-center space-x-2"
             >

@@ -8,10 +8,10 @@ const Footer = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center">
             <div className="text-3xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-green-400 bg-clip-text text-transparent mb-4">
-              {'<Dev />'}
+              {'Asil Zain T A'}
             </div>
             <p className="text-gray-400 mb-6 max-w-2xl mx-auto">
-            Turning ideas into code, and code into solutions.
+              Building products. Engineering possibilities.
             </p>
             
             <div className="flex items-center justify-center space-x-2 text-gray-500 mb-8">
@@ -26,7 +26,7 @@ const Footer = () => {
             <div className="border-t border-gray-800 pt-8">
               <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                 <p className="text-gray-500">
-                  © {new Date().getFullYear()} Asil Zain. All rights reserved.
+                  © {new Date().getFullYear()} Asil Zain T A. All rights reserved.
                 </p>
                 <div className="flex space-x-8 text-gray-500">
                   <a href="#" className="hover:text-white transition-colors duration-300">
