@@ -1,0 +1,153 @@
+% Compile with pdfLaTeX (e.g., Overleaf or TeX Live) — strictly 1 page
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.42in,bottom=0.42in,left=0.48in,right=0.48in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault]{carlito}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% Match template accent slate-blue color
+\definecolor{accent}{HTML}{4A6B8A}
+\definecolor{rulegray}{HTML}{7A94AE}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section heading style: rule sits cleanly BELOW heading text
+\titleformat{\section}
+  {\normalsize\bfseries\color{accent}}
+  {}
+  {0em}
+  {\MakeUppercase}
+  [\vspace{1.5pt}{\color{rulegray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% Tight bullet spacing for strict 1-page fit
+\setlist[itemize]{
+  leftmargin=1.15em,
+  topsep=2pt,
+  itemsep=1.5pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\begin{document}
+\small
+\linespread{1.05}\selectfont
+
+% ==================== HEADER ====================
+\begin{tabularx}{\textwidth}{@{}X c X@{}}
+  \begin{minipage}[t]{\linewidth}
+    \small
+    (+91) 7871247661\\
+    Vaniyambadi, TamilNadu\\
+    \href{mailto:asilzain02@gmail.com}{asilzain02@gmail.com}
+  \end{minipage}
+  &
+  \raisebox{0.15\height}{\textbf{\LARGE ASIL ZAIN T A}}
+  &
+  \begin{minipage}[t]{\linewidth}
+    \raggedleft\small
+    Portfolio: \href{https://asilzain02.github.io/My-Portfolio/}{asilzain02.github.io}\\
+    \href{https://github.com/asilzain02}{github.com/asilzain02}\\
+    \href{https://www.linkedin.com/in/asil-zain-08z02/}{linkedin.com/in/asil-zain-08z02}
+  \end{minipage}
+\end{tabularx}
+
+\vspace{7pt}
+{\color{rulegray}\hrule height 0.7pt}
+\vspace{6pt}
+
+% ==================== SUMMARY (UNCHANGED) ====================
+\small
+Software Engineering student proficient in C/C++, Python, and Java with strong foundations in Data Structures \& Algorithms,
+Object-Oriented Programming, Operating Systems, and Computer Networks. Experienced in backend development, REST API
+design, and scalable system architecture with exposure to Linux environments, distributed systems concepts, and cloud
+technologies. Skilled in building data-driven applications and automation scripts using Python and interested in developing
+high-performance, scalable infrastructure and cloud-native software systems.
+
+% ==================== SKILLS (UNCHANGED) ====================
+\section*{Skills}
+\small
+\begin{tabular}{@{}p{1.45in} l@{}}
+  \textbf{Programming} & Python, Java, C/C++ \\[2pt]
+  \textbf{Core CS} & Data Structures \& Algorithms, OOP, Operating Systems, Computer Networks \\[2pt]
+  \textbf{Backend \& APIs} & Spring Boot, REST APIs, Microservices \\[2pt]
+  \textbf{Databases} & PostgreSQL, SQL \\[2pt]
+  \textbf{ML \& AI} & NLP, LLM (Basics), Computer Vision, CNN \\[2pt]
+  \textbf{Cloud \& Tools} & Git, Docker (Basics), CI/CD Fundamentals, Firebase \\[2pt]
+  \textbf{Software Engineering} & Debugging, Unit Testing, Performance Optimization \\
+\end{tabular}
+
+% ==================== TECHNICAL EXPERIENCE (UPDATED) ====================
+\section*{Technical Experience}
+\small
+
+% Project 1: Drape
+\textbf{Drap\'e -- AI-Powered Fashion \& Wardrobe Management Mobile Application} \hfill \textbf{2025--2026}\\
+\textit{AI Mobile Application | Computer Vision, Garment Processing, Recommendation Systems} \hfill \textit{Personal Product}
+\begin{itemize}
+  \item Built an integrated AI-powered mobile application combining computer vision, intelligent garment processing, and personalized outfit recommendations into a single digital wardrobe platform.
+  \item Implemented AI-based garment detection and classification pipelines to identify uploaded clothing items and automatically categorize them by type and visual characteristics.
+  \item Integrated garment segmentation and AI image regeneration workflows to isolate clothing items from backgrounds and reconstruct clean, catalog-ready garment visuals.
+  \item Developed a digital closet experience with personalized outfit recommendations generated directly from garments saved in the user's wardrobe.
+\end{itemize}
+
+\vspace{5pt}
+
+% Project 2: AstroEdge AI
+\textbf{AstroEdge AI -- Offline Multimodal Mission Assistant} \hfill \textbf{2025}\\
+\textit{Generative AI \& Edge AI System | TinyLlama, Python, NLP, Tkinter, YOLO, SpeechRecognition} \hfill \textit{Smart India Hackathon}
+\begin{itemize}
+  \item Developed an offline-capable multimodal AI assistant using TinyLlama and llama.cpp for intelligent response generation and autonomous decision support.
+  \item Built a modular AI architecture integrating NLP, speech recognition, computer vision, telemetry monitoring, and mission-oriented GUI components.
+  \item Implemented voice interaction pipelines using SpeechRecognition, Vosk, and pyttsx3 for real-time speech-to-text and text-to-speech communication.
+  \item Designed edge AI workflows for low-latency inference, system telemetry logging, and simulated YOLO-based object detection in offline environments.
+\end{itemize}
+
+\vspace{5pt}
+
+% Project 3: FamCare
+\textbf{FamCare -- Family Wellness and Mental Health Support System (Patent Filed)} \hfill \textbf{2025}\\
+\textit{Backend \& Secure System Design | Spring Boot, PostgreSQL, NLP} \hfill \textit{VIT}
+\begin{itemize}
+  \item Designed a scalable backend architecture using Spring Boot and PostgreSQL for AI-enabled mental health monitoring and secure data management.
+  \item Implemented RBAC authentication using Spring Security, JWT, and BCrypt encryption for secure enterprise-style access control.
+  \item Developed REST APIs and an NLP-based sentiment analysis pipeline for emotional insight generation and intelligent decision support.
+  \item Created analytics dashboards and filed a patent in 2025 for a consent-driven emotional monitoring system architecture.
+\end{itemize}
+
+\vspace{6pt}
+\textbf{Other Works:} KidneyStoneAI \textperiodcentered{} Crime Prediction \& Hotspot Visualization \textperiodcentered{} IoT-Based Automatic Pet Feeder
+
+% ==================== EDUCATION (UNCHANGED) ====================
+\section*{Education}
+\small
+\textbf{Master of Technology(Integrated) Software Engineering}, \textit{Vellore Institute of Technology, Vellore} \hfill 2022 -- Present\\
+\textit{CGPA: 7.6}\\[3pt]
+\textbf{Class XII (HSLC)}, \textit{Adarsh Matriculation Higher Secondary School} \hfill 2022\\
+\textit{Percentage: 80.1\%}\\[3pt]
+\textbf{Class X (SSLC)}, \textit{Adarsh Matriculation Higher Secondary School} \hfill 2020\\
+\textit{Percentage: 76\%}
+
+% ==================== ACHIEVEMENTS (UNCHANGED) ====================
+\section*{Achievements}
+\small
+\textbf{Patent Filed (FamCare -- 2025):} Filed a patent for FamCare -- Family Wellness and Mental Health Support System, a secure
+consent-based platform integrating mood tracking, AI-driven sentiment analysis, and automated intervention alerts using Spring
+Boot architecture to enable ethical family mental health monitoring and privacy-preserving data sharing.
+
+\end{document}
+
