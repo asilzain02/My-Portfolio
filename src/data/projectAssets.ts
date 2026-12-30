@@ -27,10 +27,19 @@ export const PROJECT_ASSETS: Record<string, ProjectAssetEntry> = {
     slug: 'system-design-play',
     projectName: 'System Design Play',
     folder: 'public/images/projects/system-design-play/',
-    coverImage: null,
-    galleryImages: [],
+    coverImage: {
+      src: withBase('images/projects/system-design-play/system-design-homepage.webp'),
+      alt: 'System Design Play homepage screenshot',
+      description: 'Live homepage screenshot captured from https://systemdesignplay.vercel.app.',
+    },
+    galleryImages: [
+      {
+        src: withBase('images/projects/system-design-play/system-design-homepage.webp'),
+        alt: 'System Design Play homepage screenshot',
+        description: 'Live homepage screenshot captured from https://systemdesignplay.vercel.app.',
+      },
+    ],
     missingAssets: [
-      'system-design-dashboard.webp (Homepage/dashboard screenshot)',
       'system-design-canvas.webp (Interactive system design canvas)',
       'system-design-components.webp (Drag-and-drop architecture components)',
       'system-design-simulation.webp (Traffic/failure simulation interface)',
@@ -42,10 +51,19 @@ export const PROJECT_ASSETS: Record<string, ProjectAssetEntry> = {
     slug: 'zungal',
     projectName: 'Zungal',
     folder: 'public/images/projects/zungal/',
-    coverImage: null,
-    galleryImages: [],
+    coverImage: {
+      src: withBase('images/projects/zungal/zungal-homepage.webp'),
+      alt: 'Zungal hyperlocal community platform homepage screenshot',
+      description: 'Live homepage screenshot captured from https://zungal.com.',
+    },
+    galleryImages: [
+      {
+        src: withBase('images/projects/zungal/zungal-homepage.webp'),
+        alt: 'Zungal hyperlocal community platform homepage screenshot',
+        description: 'Live homepage screenshot captured from https://zungal.com.',
+      },
+    ],
     missingAssets: [
-      'zungal-homepage.webp (Application homepage)',
       'zungal-interface.webp (Main application interface)',
       'zungal-features.webp (Key feature screens)',
       'zungal-interactions.webp (Product interactions / UX flows)',
