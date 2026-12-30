@@ -1,22 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
+import SelectedWork from './components/SelectedWork';
+import ProjectCategories from './components/ProjectCategories';
+import Capabilities from './components/Capabilities';
+import JourneyAndAchievements from './components/JourneyAndAchievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CaseStudyDrawer from './components/CaseStudyDrawer';
+import { PortfolioProject } from './data/portfolioData';
 
 function App() {
+  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
+
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-obsidian text-ink-dark">
       <Header />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
+      <main>
+        <Hero />
+        <SelectedWork onOpenCaseStudy={setActiveProject} />
+        <ProjectCategories onOpenCaseStudy={setActiveProject} />
+        <Capabilities />
+        <JourneyAndAchievements />
+        <Contact />
+      </main>
       <Footer />
+      <CaseStudyDrawer
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
+      />
     </div>
   );
 }

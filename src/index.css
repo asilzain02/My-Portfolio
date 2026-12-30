@@ -1,3 +1,253 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =========================================================
+   DESIGN SYSTEM TOKENS — 8pt Grid, Type Scale, Lighting, Motion
+   ========================================================= */
+:root {
+  /* Color tokens */
+  --bg-dark: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #18181c;
+  --bg-light: #f4f3ee;
+  --bg-light-surface: #ffffff;
+  --ink-dark: #f5f5f2;
+  --ink-dark-muted: #a1a1aa;
+  --ink-light: #111114;
+  --ink-light-muted: #52525b;
+  --border-dark: rgba(255, 255, 255, 0.08);
+  --border-dark-strong: rgba(255, 255, 255, 0.16);
+  --border-light: rgba(17, 17, 20, 0.1);
+  --accent: #3b82f6;
+  --accent-soft: #60a5fa;
+  --accent-emerald: #10b981;
+
+  /* 8-point spacing tokens */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* Radius & shadow tokens */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-cinematic: 0 32px 80px -24px rgba(0, 0, 0, 0.72);
+  --shadow-light: 0 20px 50px -24px rgba(17, 17, 20, 0.16);
+
+  /* Glass surface tokens (used selectively) */
+  --glass-bg: rgba(17, 17, 20, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 16px;
+
+  /* Ambient light tokens */
+  --ambient-blue: rgba(59, 130, 246, 0.14);
+  --ambient-slate: rgba(148, 163, 184, 0.08);
+
+  /* Motion tokens */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--ink-dark);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-dark);
+  color: var(--ink-dark);
+}
+
+/* Fluid editorial type scale */
+.type-hero {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(2.75rem, 8.2vw, 7.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.type-section {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.type-project {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.type-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Selective glass surface */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+/* Subtle architectural grid background for Hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* =========================================================
+   MICRO-INTERACTION 01: SKELETON HANDOFF
+   ========================================================= */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-shimmer-light {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 20, 0.05) 25%,
+    rgba(17, 17, 20, 0.1) 50%,
+    rgba(17, 17, 20, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+/* =========================================================
+   MICRO-INTERACTION 03: TOGGLE SQUASH
+   ========================================================= */
+.toggle-squash {
+  transition:
+    transform var(--duration-fast) var(--ease-tactile),
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.toggle-squash:active {
+  transform: scale(0.95, 0.91);
+}
+
+/* =========================================================
+   MICRO-INTERACTION 04: ORIGIN-AWARE INTERACTION
+   ========================================================= */
+.origin-glow {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.origin-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-base) ease;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    rgba(96, 165, 250, 0.22),
+    transparent 70%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .origin-glow:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Scroll reveal helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--duration-slow) var(--ease-cinematic),
+    transform var(--duration-slow) var(--ease-cinematic);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Exploded view layer reveal */
+.layer-card {
+  transition:
+    transform var(--duration-base) var(--ease-cinematic),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .skeleton-shimmer,
+  .skeleton-shimmer-light {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
