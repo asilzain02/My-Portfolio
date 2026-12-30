@@ -4,6 +4,8 @@ import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { ScrollReveal, handleOriginMove } from './ui/MotionPrimitives';
 
+const WEB3FORMS_ACCESS_KEY = 'e6497e1f-677f-4a6f-bafe-a2cf044349d7';
+
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -19,7 +21,30 @@ const Contact: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      await addDoc(collection(db, 'messages'), {
+      const emailPromise = fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          from_name: formData.name,
+          replyto: formData.email,
+          subject: `[Portfolio] ${formData.subject}`,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      }).then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Email delivery failed');
+        }
+        return data;
+      });
+
+      const firestorePromise = addDoc(collection(db, 'messages'), {
         name: formData.name,
         email: formData.email,
         subject: formData.subject,
@@ -27,12 +52,25 @@ const Contact: React.FC = () => {
         createdAt: serverTimestamp(),
       });
 
+      const [emailResult, firestoreResult] = await Promise.allSettled([
+        emailPromise,
+        firestorePromise,
+      ]);
+
+      if (firestoreResult.status === 'rejected') {
+        console.error('Firestore logging error:', firestoreResult.reason);
+      }
+
+      if (emailResult.status === 'rejected') {
+        throw emailResult.reason;
+      }
+
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
       setTimeout(() => setSubmitted(false), 4000);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unable to send message';
-      console.error('Firestore error:', error);
+      console.error('Contact form error:', error);
       alert(`Error: ${message}`);
     } finally {
       setIsSubmitting(false);
