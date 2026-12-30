@@ -23,7 +23,7 @@ const Hero: React.FC = () => {
     e.preventDefault();
     if (resumeState === 'loading') return;
     setResumeState('loading');
-    const url = `${import.meta.env.BASE_URL}Latest_CV_with_hyperlink.pdf`;
+    const url = `${import.meta.env.BASE_URL}Updated_CV.pdf`;
     try {
       const response = await fetch(url, { method: 'HEAD' });
       if (response.ok) {

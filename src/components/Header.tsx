@@ -102,7 +102,7 @@ const Header: React.FC = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <a
-            href={`${import.meta.env.BASE_URL}Latest_CV_with_hyperlink.pdf`}
+            href={`${import.meta.env.BASE_URL}Updated_CV.pdf`}
             target="_blank"
             rel="noopener noreferrer"
             className="toggle-squash rounded-full border border-white/15 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-dark hover:bg-white hover:text-obsidian transition-colors"
@@ -143,7 +143,7 @@ const Header: React.FC = () => {
             </a>
           ))}
           <a
-            href={`${import.meta.env.BASE_URL}Latest_CV_with_hyperlink.pdf`}
+            href={`${import.meta.env.BASE_URL}Updated_CV.pdf`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
